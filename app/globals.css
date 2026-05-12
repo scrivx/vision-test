@@ -48,21 +48,21 @@
 }
 
 @theme {
-  --color-primary: #1f4f69;
-  --color-primary-dark: #183f55;
-  --color-primary-light: #eef6fa;
-  --color-accent: #5f7f90;
-  --color-accent-light: #e9f1f6;
-  --color-surface: #f8fbfd;
-  --color-muted: #eef3f7;
-  --color-border: #d6e1e8;
-  --color-text-secondary: #294353;
-  --color-text-muted: #607789;
-  --color-success: #1f4f69;
-  --color-success-light: #eaf4fb;
-  --color-error: #7f1d1d;
-  --color-error-light: #fef2f2;
-  --color-warning: #78350f;
+  --color-primary: #0f5c8f;
+  --color-primary-dark: #0c4d78;
+  --color-primary-light: #e7f5ff;
+  --color-accent: #0ea5a6;
+  --color-accent-light: #e6fcfb;
+  --color-surface: #f7fcff;
+  --color-muted: #e9f3fa;
+  --color-border: #c8dced;
+  --color-text-secondary: #1e4056;
+  --color-text-muted: #55718a;
+  --color-success: #0f766e;
+  --color-success-light: #e6fffa;
+  --color-error: #b42318;
+  --color-error-light: #fff1f2;
+  --color-warning: #b45309;
 }
 
 @keyframes fade-in {
@@ -108,10 +108,13 @@ body {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background:
-    radial-gradient(circle at 12% -20%, rgba(95, 127, 144, 0.12), transparent 42%),
-    radial-gradient(circle at 100% 0%, rgba(31, 79, 105, 0.07), transparent 40%),
-    #f6fbfe;
+  background: #f6fbfe;
+  color: #1f3645;
+}
+
+::selection {
+  background: rgba(31, 79, 105, 0.16);
+  color: #163243;
 }
 
 .animate-listening  { animation: listening-glow 1.5s ease-in-out infinite; }
@@ -132,18 +135,6 @@ body {
   letter-spacing: 0.1em;
   color: #18181B;
   user-select: none;
-}
-
-/* Gradient utilities */
-.gradient-primary {
-  background: linear-gradient(135deg, #1f4f69 0%, #2d607a 100%);
-}
-
-.gradient-hero {
-  background:
-    radial-gradient(circle at 16% 16%, rgba(95, 127, 144, 0.18), transparent 34%),
-    radial-gradient(circle at 82% 14%, rgba(31, 79, 105, 0.1), transparent 30%),
-    #f4f9fc;
 }
 
 /* Premium card shadow utility */
@@ -200,6 +191,53 @@ body {
 
 .surface-card {
   @apply bg-card/90 backdrop-blur-sm border border-border/80 rounded-2xl shadow-card;
+}
+
+.surface-card-soft {
+  @apply rounded-2xl border border-border/75 bg-card/80 backdrop-blur-md;
+  box-shadow: 0 14px 34px rgba(15, 92, 143, 0.12), 0 2px 10px rgba(14, 165, 166, 0.06);
+}
+
+.surface-card-vivid {
+  @apply rounded-2xl border border-primary/20 bg-card/90 backdrop-blur-md;
+  box-shadow: 0 16px 40px rgba(15, 92, 143, 0.16), 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.status-chip-success {
+  @apply border border-emerald-200 bg-emerald-50 text-emerald-800;
+}
+
+.status-chip-warning {
+  @apply border border-amber-200 bg-amber-50 text-amber-800;
+}
+
+.status-chip-alert {
+  @apply border border-rose-200 bg-rose-50 text-rose-800;
+}
+
+:root {
+  --foreground: oklch(0.3 0.06 235);
+  --card-foreground: oklch(0.3 0.06 235);
+  --popover-foreground: oklch(0.3 0.06 235);
+  --primary: oklch(0.5 0.13 243);
+  --secondary: oklch(0.965 0.026 220);
+  --secondary-foreground: oklch(0.35 0.06 231);
+  --muted: oklch(0.955 0.019 220);
+  --muted-foreground: oklch(0.52 0.05 230);
+  --accent: oklch(0.93 0.05 208);
+  --accent-foreground: oklch(0.35 0.07 231);
+  --border: oklch(0.88 0.03 224);
+  --input: oklch(0.88 0.03 224);
+  --ring: oklch(0.58 0.14 245);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .dark {

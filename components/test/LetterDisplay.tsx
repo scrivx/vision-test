@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import type { SnellenLetter } from '@/services/visionLogic';
+import type { SnellenLetter } from '@/types/test';
 
 interface LetterDisplayProps {
   letters: SnellenLetter[];

@@ -22,21 +22,21 @@ export default function MovingGrid({
         className
       )}
     >
-      <div
+      <svg
         className="absolute inset-0 h-[200%] w-[200%] animate-grid-movement"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, ${strokeColor} ${strokeWidth}px, transparent ${strokeWidth}px),
-            linear-gradient(to bottom, ${strokeColor} ${strokeWidth}px, transparent ${strokeWidth}px)
-          `,
-          backgroundSize: `${gridSize}px ${gridSize}px`,
-          opacity: strokeOpacity,
-          transform: "translate(-25%, -25%)",
-        }}
-      />
-      {/* Radial fade for the edges */}
-      <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
+        viewBox="0 0 200 200"
+        preserveAspectRatio="none"
+        style={{ opacity: strokeOpacity, transform: 'translate(-25%, -25%)' }}
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="moving-grid-pattern" width={gridSize} height={gridSize} patternUnits="userSpaceOnUse">
+            <path d={`M ${gridSize} 0 L 0 0 0 ${gridSize}`} fill="none" stroke={strokeColor} strokeWidth={strokeWidth} />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#moving-grid-pattern)" />
+      </svg>
+      <div className="absolute inset-0 bg-background/55" />
     </div>
   );
 }

@@ -20,8 +20,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import { Navbar, Footer } from '@/components/layout';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

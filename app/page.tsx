@@ -4,94 +4,78 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScanEye, ArrowRight, Timer, House, ShieldCheck } from 'lucide-react';
-import MovingGrid from '@/components/ui/MovingGrid';
+
+const highlights = [
+  { icon: Timer, title: 'Rápido', desc: 'Completa la evaluación inicial en menos de 5 minutos.' },
+  { icon: House, title: 'Práctico', desc: 'Solo necesitas una pantalla, distancia cómoda y tu teclado.' },
+  {
+    icon: ShieldCheck,
+    title: 'Orientativo',
+    desc: 'Recibe una referencia visual inicial. No sustituye una consulta profesional.',
+  },
+];
 
 export default function LandingPage() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Hero reveal timeline
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      tl.from('.anim-badge', { opacity: 0, y: 18, duration: 0.65 })
+      tl.from('.anim-icon', { opacity: 0, scale: 0.85, duration: 0.5 })
         .from(
           '.anim-word',
           { opacity: 0, y: 44, stagger: 0.07, duration: 0.75 },
-          '-=0.35',
+          '-=0.2',
         )
         .from('.anim-sub', { opacity: 0, y: 22, duration: 0.6 }, '-=0.4')
-        .from(
-          '.anim-cta',
-          { opacity: 0, y: 14, scale: 0.97, duration: 0.55 },
-          '-=0.35',
-        );
+        .from('.anim-cta', { opacity: 0, y: 14, duration: 0.5 }, '-=0.3')
+        .from('.anim-feature', { opacity: 0, y: 24, stagger: 0.08, duration: 0.55 }, '-=0.25');
     }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-      <div
+    <div
       ref={containerRef}
-      className="flex-1 flex flex-col items-center justify-center px-6 py-20 sm:py-24 relative overflow-hidden bg-background"
+      className="relative flex flex-1 flex-col items-center justify-center overflow-hidden bg-background px-6 py-20 sm:py-28"
     >
-      {/* Animata UI Moving Grid Background */}
-      <MovingGrid />
+      <div className="relative z-10 mx-auto max-w-3xl flex flex-col items-center text-center">
 
-      {/* Hero Content */}
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Badge */}
-        <div className="anim-badge inline-flex items-center gap-2 bg-card/90 text-secondary-foreground border border-border/70 px-4 py-1.5 rounded-full text-sm font-medium mb-8 shadow-sm">
-          <ScanEye className="w-4 h-4" />
-          Test visual en casa
+        <h1 className="mb-5 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          <span className="anim-word inline-block">Conoce el estado</span>{' '}
+          <span className="anim-word inline-block">de tu visión</span>{' '}
+          <span className="anim-word inline-block text-primary">en pocos minutos</span>
+        </h1>
+
+        <p className="anim-sub mb-10 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Prueba visual guiada, clara y 100% online para obtener una primera referencia de tu agudeza visual. Sin registros ni descargas.
+        </p>
+
+        <div className="anim-cta mb-16">
+          <Link
+            href="/instructions"
+            className="group inline-flex h-14 items-center justify-center rounded-xl bg-primary px-10 font-semibold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <span className="mr-2">Iniciar prueba</span>
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
 
-        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-12 items-center">
-          <div className="text-center lg:text-left">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight tracking-tight mb-5">
-              <span className="anim-word inline-block">Mide tu vision</span>{' '}
-              <span className="anim-word inline-block">en casa</span>{' '}
-              <span className="anim-word inline-block text-primary">en minutos</span>
-            </h1>
-
-            <p className="anim-sub text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed mb-10">
-              2 pasos, menos de 5 minutos y sin registro.
-            </p>
-
-            <div className="anim-cta flex flex-col sm:flex-row items-center lg:items-start gap-4">
-              <Link
-                href="/instructions"
-                className="group relative inline-flex h-14 items-center justify-center overflow-hidden rounded-xl bg-primary px-8 font-semibold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md shadow-primary/20"
-              >
-                <span className="mr-2">Comenzar test</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <span className="text-muted-foreground text-sm font-medium">
-                Sin cuenta, sin descargas
-              </span>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full">
+          {highlights.map((item) => (
+            <div
+              key={item.title}
+              className="anim-feature surface-card flex flex-col items-center text-center gap-3 p-6"
+            >
+              <item.icon className="w-10 h-10 text-primary" />
+              <p className="font-semibold text-base text-foreground">{item.title}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
             </div>
-          </div>
-
-          <div className="anim-cta surface-card p-6 sm:p-7">
-            <p className="text-sm font-semibold text-foreground mb-4">Por que es facil de usar</p>
-            <div className="space-y-3">
-              {[
-                { icon: Timer, title: 'Rapido', desc: '4-5 minutos.' },
-                { icon: House, title: 'Simple', desc: 'Pantalla y teclado.' },
-                { icon: ShieldCheck, title: 'Orientativo', desc: 'No reemplaza consulta.' },
-              ].map((item) => (
-                <div key={item.title} className="rounded-xl border border-border/70 bg-secondary/30 p-3.5 flex items-start gap-3">
-                  <item.icon className="w-4 h-4 mt-0.5 text-primary" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">{item.title}</p>
-                    <p className="text-xs text-muted-foreground">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
+
       </div>
     </div>
   );
